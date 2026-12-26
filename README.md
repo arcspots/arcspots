@@ -47,13 +47,6 @@ A C++17 command-line tool that finds what limits `llama.cpp` on a machine and te
 <img src="https://raw.githubusercontent.com/arcspots/arcspot-llm-profiler/main/docs/timeline-split.svg" alt="Timeline of one model split between CPU and GPU, showing when each one computes and waits" width="100%">
 </a>
 
-**What it found on a GTX 1050:** the GPU looked slower than the CPU. The profiler showed the time going to the GPU, and the GPU was running at a reduced clock. At a stable clock, the result reversed.
-
-| Generation speed | Reduced GPU clock | Stable GPU clock |
-|---|---|---|
-| CPU only | 40.2 tokens/s | 39.9 tokens/s |
-| Everything on the GPU | 28.2 tokens/s | **64.3 tokens/s** |
-
 - **Proof, not impressions.** It alternates the two configurations and reports the speedup with a 95% confidence interval.
 - **A check for CI.** It can fail a build when a new setting or model file makes inference too slow. If the data is not enough to decide, it says so.
 - **No changes to `llama.cpp`.** It records time through hooks and leaves the library as it is.
